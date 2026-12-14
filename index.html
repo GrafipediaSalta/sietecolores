@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siete Colores · Papelería creativa</title>
+<meta name="claude:search" content="Catálogo web de una papelería creativa, en formato tarjeta para celular. Muestra agendas, cuadernos, portadas por colección, etiquetas y stickers con precios, y cada producto tiene un botón para consultarlo por WhatsApp. Colores índigo y lila, tipografía redondeada.">
+<meta name="description" content="Siete Colores, papelería creativa en Salta. Agendas, cuadernos, portadas personalizadas, etiquetas, stickers y todo para tu cumple.">
+<meta property="og:title" content="Siete Colores · Papelería creativa">
+<meta property="og:description" content="Transformamos tus ideas en papel. Mirá el catálogo y pedí por WhatsApp.">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#3F51B5">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#3F51B5; --indigo-d:#2F3E94; --lila:#E8C3E5; --lila-s:#F6E8F5; --lila-xs:#FBF5FA;
+  --tinta:#1E1E2A; --gris:#5B5B6B; --blanco:#fff; --wa:#25D366;
+  --radio:18px; --sombra:0 6px 20px rgba(63,81,181,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:var(--lila-xs);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+h1,h2,h3,.fredoka{font-family:"Fredoka","Nunito",system-ui,sans-serif;color:var(--indigo);line-height:1.15}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tinta);font-weight:700}
+
+/* ---------- Portada ---------- */
+.hero{background:var(--blanco);text-align:center;padding:28px 0 36px;position:relative;overflow:hidden}
+.hero .logo{width:min(260px,64vw);margin:0 auto 14px}
+.hero h1{font-size:clamp(1.6rem,6vw,2.2rem);font-weight:700;margin-bottom:6px}
+.hero p.sub{color:var(--gris);max-width:30ch;margin:0 auto 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 1rem "Nunito",sans-serif;text-decoration:none;border-radius:999px;padding:13px 22px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 16px rgba(37,211,102,.35)}
+.btn-wa:hover{background:#1ebe5b}
+.btn-indigo{background:var(--indigo);color:#fff}
+.btn-indigo:hover{background:var(--indigo-d)}
+.btn-sm{padding:9px 14px;font-size:.88rem}
+.btn svg{width:20px;height:20px;flex:none}
+.horario{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.86rem;color:var(--gris);background:var(--lila-s);border-radius:999px;padding:6px 14px}
+.horario b{color:var(--indigo)}
+
+.servicios{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0;max-width:560px}
+.servicios span{background:var(--lila-s);color:var(--indigo);font-weight:700;font-size:.88rem;border-radius:999px;padding:7px 14px}
+.lema{margin:24px auto 0;font-family:"Fredoka",sans-serif;font-weight:600;color:var(--indigo);font-size:1.08rem;max-width:28ch}
+
+/* arco de montaña (del logo) */
+.arco{display:block;width:100%;height:46px}
+.arco path{fill:none;stroke:var(--lila);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Navegación ---------- */
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--lila)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;font-weight:700;font-size:.9rem;color:var(--indigo);padding:7px 14px;border-radius:999px;border:1.5px solid var(--lila);background:#fff;white-space:nowrap}
+nav.tabs a.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+/* ---------- Secciones ---------- */
+section{padding:40px 0 8px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.6rem,6vw,2rem);font-weight:700}
+.sec-head p{color:var(--gris);margin-top:4px}
+.sub-title{font-family:"Fredoka",sans-serif;font-weight:600;color:var(--indigo);font-size:1.15rem;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.sub-title::after{content:"";flex:1;height:2px;background:var(--lila);border-radius:2px}
+
+.cards{display:grid;gap:12px}
+.card{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:1.06rem;font-weight:600}
+.card .det{font-size:.9rem;color:var(--gris)}
+.card .pie{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;flex-wrap:wrap}
+.precio{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--indigo);font-size:1.25rem}
+.precio small{font-size:.8rem;color:var(--gris);font-weight:500;font-family:"Nunito",sans-serif}
+.precios{list-style:none;display:grid;gap:4px;font-size:.95rem}
+.precios li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--lila);padding:4px 0}
+.precios li b{font-family:"Fredoka",sans-serif;color:var(--indigo);font-weight:600}
+.card .foto{border-radius:12px;overflow:hidden;background:var(--lila-s);margin:-4px -4px 2px}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--lila-s);color:var(--indigo);padding:3px 10px;border-radius:999px}
+.nota{background:var(--lila-s);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--tinta);margin-top:12px}
+@media(min-width:560px){.cards.dos{grid-template-columns:1fr 1fr}}
+
+/* ---------- Portadas ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--lila);background:#fff;color:var(--indigo);font:700 .88rem "Nunito",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.chip span{opacity:.7;font-weight:600;margin-left:3px}
+.grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(min-width:560px){.grilla{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){.grilla{grid-template-columns:repeat(5,1fr)}}
+.item{background:#fff;border:0;border-radius:12px;box-shadow:var(--sombra);padding:6px 6px 8px;cursor:pointer;text-align:center;font:inherit;color:inherit;transition:transform .15s}
+.item:hover{transform:translateY(-2px)}
+.item img{border-radius:8px;width:100%;aspect-ratio:240/326;object-fit:cover;background:var(--lila-s)}
+.item.et img{aspect-ratio:200/354}
+.item.st img{aspect-ratio:1;border-radius:50%}
+.item .cod{display:block;margin-top:6px;font-weight:700;font-size:.8rem;color:var(--indigo);letter-spacing:.04em}
+.ayuda{font-size:.88rem;color:var(--gris);text-align:center;margin:-8px 0 14px}
+
+/* ---------- Visor ---------- */
+.visor{position:fixed;inset:0;z-index:50;background:rgba(30,30,42,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.visor.on{display:flex}
+.visor .caja{background:#fff;border-radius:22px;max-width:360px;width:100%;padding:18px;text-align:center;position:relative;animation:sube .2s ease-out}
+@keyframes sube{from{transform:translateY(12px);opacity:0}}
+.visor img{margin:0 auto 12px;max-height:56vh;width:auto;border-radius:12px;box-shadow:var(--sombra)}
+.visor h3{font-size:1.3rem}
+.visor p{color:var(--gris);font-size:.92rem;margin:2px 0 14px}
+.visor .cerrar{position:absolute;top:8px;right:10px;border:0;background:var(--lila-s);color:var(--indigo);width:34px;height:34px;border-radius:50%;font-size:1.3rem;cursor:pointer;line-height:1}
+.visor .nav{display:flex;justify-content:space-between;margin-top:10px}
+.visor .nav button{border:0;background:none;color:var(--indigo);font:700 .9rem "Nunito",sans-serif;cursor:pointer;padding:6px}
+
+/* ---------- Forma de trabajo ---------- */
+.pasos{list-style:none;display:grid;gap:10px;counter-reset:p}
+.pasos li{background:#fff;border-radius:14px;box-shadow:var(--sombra);padding:12px 14px 12px 54px;position:relative;font-size:.95rem}
+.pasos li::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--lila);color:var(--indigo);font:700 .95rem "Fredoka",sans-serif;display:grid;place-items:center}
+.pasos b{color:var(--indigo)}
+.datos{display:grid;gap:10px;margin-top:14px}
+@media(min-width:560px){.datos{grid-template-columns:1fr 1fr}}
+.dato{background:var(--lila-s);border-radius:14px;padding:12px 14px;font-size:.92rem}
+.dato strong{display:block;font-family:"Fredoka",sans-serif;color:var(--indigo);font-weight:600;font-size:1rem;margin-bottom:2px}
+
+/* ---------- Pie ---------- */
+footer{margin-top:44px;background:var(--indigo);color:#fff;text-align:center;padding:34px 0 90px}
+footer .logo-b{width:120px;margin:0 auto 12px;background:#fff;border-radius:18px;padding:10px}
+footer p{opacity:.92;font-size:.92rem}
+footer .credito{margin-top:18px;font-size:.75rem;opacity:.6}
+footer .credito a{text-decoration:none}
+
+.flotante{opacity:0;pointer-events:none;transition:opacity .2s;position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.flotante.ver{opacity:1;pointer-events:auto}
+.flotante svg{width:30px;height:30px}
+
+/* ---------- Apertura interactiva ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 80% at 50% 28%,#fff 0,var(--lila-s) 55%,var(--lila) 130%);display:grid;place-items:center;padding:16px;transition:opacity .9s ease,transform .9s ease}
+#intro.out{opacity:0;transform:translateY(-4%);pointer-events:none}
+#intro .stage{position:relative;width:min(320px,100%);text-align:center}
+#intro .skip{position:absolute;top:14px;right:14px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.8);color:var(--indigo);font:700 .95rem "Nunito",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(63,81,181,.15)}
+.fan{position:relative;display:block;width:260px;height:240px;margin:0 auto;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fan .cv{position:absolute;left:calc(50% - 54px);bottom:26px;width:108px;aspect-ratio:240/326;border-radius:10px;background:center/cover no-repeat;border:3px solid #fff;box-shadow:0 8px 18px rgba(63,81,181,.28);transform-origin:50% 125%;transform:rotate(var(--c,0deg));transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.fan .c1{--c:-4deg;--r:-46deg;background-image:url(img/portadas/flo-03.jpg)}
+.fan .c2{--c:-2deg;--r:-23deg;background-image:url(img/portadas/amp-03.jpg);transition-delay:.06s}
+.fan .c3{--c:0deg;--r:0deg;background-image:url(img/portadas/mul-03.jpg);transition-delay:.12s}
+.fan .c4{--c:2deg;--r:23deg;background-image:url(img/portadas/lov-03.jpg);transition-delay:.18s}
+.fan .c5{--c:4deg;--r:46deg;background-image:url(img/portadas/bou-03.jpg);transition-delay:.24s}
+.open .fan .cv{transform:rotate(var(--r))}
+.fan .pin{position:absolute;left:calc(50% - 10px);bottom:8px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--lila));box-shadow:0 2px 6px rgba(63,81,181,.35)}
+.fan .pulse{position:absolute;left:50%;top:42%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:3px solid var(--indigo);animation:pulso 1.6s ease-out infinite;pointer-events:none}
+@keyframes pulso{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.open .fan .pulse{animation:none;opacity:0}
+.hint{margin-top:6px;font:600 1.05rem "Fredoka","Nunito",sans-serif;color:var(--indigo);transition:opacity .3s}
+.open .hint{opacity:0}
+.dots{display:flex;justify-content:center;gap:7px;margin:12px 0 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--lila);transition:background .3s,box-shadow .3s,transform .3s}
+.dots i.on{background:var(--k);box-shadow:none;transform:scale(1.2)}
+#intro .names{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin:14px 0 0;min-height:64px;align-content:flex-start}
+#intro .names li{background:#fff;color:var(--indigo);font-weight:700;font-size:.85rem;border-radius:999px;padding:6px 13px;box-shadow:0 2px 8px rgba(63,81,181,.12);opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+#intro.open .names li, #intro .open .names li{opacity:1;transform:none}
+#intro .mark{margin-top:10px;opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease}
+#intro .show-mark .mark{opacity:1;transform:none}
+#intro .mark img{width:104px;margin:0 auto 6px}
+#intro .mark b{display:block;font:600 1.15rem/1.2 "Fredoka",sans-serif;color:var(--indigo)}
+@media (max-height:640px){.fan{height:200px;transform:scale(.85);margin-bottom:-14px}#intro .mark img{width:78px}}
+@media (prefers-reduced-motion:reduce){#intro,#intro *{animation:none!important;transition:none!important}}
+
+/* ---------- indicador para bajar ---------- */
+.deslizar{position:fixed;left:50%;bottom:22px;z-index:25;width:46px;height:46px;margin-left:-23px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.92);color:var(--indigo);box-shadow:0 6px 18px rgba(63,81,181,.25);animation:rebote 2.2s ease-in-out infinite;transition:opacity .4s}
+.deslizar svg{width:24px;height:24px}
+.deslizar.oculto{opacity:0;pointer-events:none}
+.fade-baja{position:fixed;left:0;right:0;bottom:0;height:96px;z-index:24;pointer-events:none;background:linear-gradient(to top,#fff 28%,rgba(255,255,255,0));transition:opacity .4s}
+.fade-baja.oculto{opacity:0}
+@keyframes rebote{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.deslizar{animation:none}}
+</style>
+</head>
+<body>
+<div class="fade-baja" id="fadeBaja" aria-hidden="true"></div>
+<a class="deslizar" id="deslizar" href="#agendas" aria-label="Ver el catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+<div id="intro" role="dialog" aria-label="Apertura del catálogo">
+  <button class="skip" id="skip" type="button">Saltar</button>
+  <div class="stage" id="stage">
+    <button class="fan" id="fan" type="button" aria-label="Abrir las portadas">
+      <span class="cv c1"></span><span class="cv c2"></span><span class="cv c4"></span><span class="cv c5"></span><span class="cv c3"></span>
+      <span class="pin"></span><span class="pulse"></span>
+    </button>
+    <p class="hint">Tocá las portadas</p>
+    <ul class="names">
+      <li>Agendas</li><li>Cuadernos</li><li>Stickers</li><li>Invitaciones</li><li>Todo para tu cumple</li>
+    </ul>
+    <div class="dots" aria-hidden="true">
+      <i style="--k:#E8636F"></i><i style="--k:#F2994A"></i><i style="--k:#F2C94C"></i><i style="--k:#6FCF97"></i><i style="--k:#56CCF2"></i><i style="--k:#3F51B5"></i><i style="--k:#BB6BD9"></i>
+    </div>
+    <div class="mark"><img src="img/logo.png" alt="" width="480" height="414"><b>Transformamos tus ideas en papel</b></div>
+  </div>
+</div>
+
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Siete Colores · Papelería creativa" width="480" height="414">
+    <h1>Transformamos tus ideas en papel</h1>
+    <p class="sub">Agendas, cuadernos, stickers, etiquetas y todo para tu cumple, hecho a tu medida.</p>
+    <a class="btn btn-wa" data-wa="Hola Siete Colores! Vi el catálogo y quiero hacer una consulta." href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+      Escribinos por WhatsApp
+    </a>
+    <div><span class="horario">🕓 Lunes a viernes · <b>16 a 22 h</b></span></div>
+    <div class="servicios">
+      <span>Papelería personalizada</span><span>Agendas y cuadernos</span><span>Stickers</span><span>Tarjetas e invitaciones personalizadas</span><span>Todo para un cumple soñado</span>
+    </div>
+    <p class="lema">Vos lo imaginás… nosotros lo hacemos realidad 🙌</p>
+  </div>
+</header>
+<svg class="arco" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M5 41 C60 -8 110 -2 205 30 C230 40 245 10 285 10 C330 10 360 30 395 41"/></svg>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#agendas">Agendas</a>
+    <a href="#cuadernos">Cuadernos y más</a>
+    <a href="#portadas">Portadas</a>
+    <a href="#emprendedores">Emprendedores</a>
+    <a href="#fiestas">Fiestas</a>
+    <a href="#forma">Cómo trabajamos</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="agendas">
+    <div class="sec-head"><span class="eyebrow">Interiores</span><h2>Agendas</h2><p>Elegís el interior y la portada que más te guste.</p></div>
+    <h3 class="sub-title">Blanco y negro</h3>
+    <div class="cards dos" data-lista="agendasBN"></div>
+    <h3 class="sub-title">Color · Rainbow</h3>
+    <div class="cards dos" data-lista="agendasColor"></div>
+    <h3 class="sub-title">Perpetuas</h3>
+    <div class="cards dos" data-lista="agendasPerpetuas"></div>
+  </section>
+
+  <section id="cuadernos">
+    <div class="sec-head"><span class="eyebrow">Para tu día a día</span><h2>Cuadernos y más</h2></div>
+    <div class="cards dos" data-lista="cuadernos"></div>
+    <h3 class="sub-title">En stock · listos para llevar</h3>
+    <p class="ayuda" style="text-align:left;margin:0 0 12px">Ideales para regalar, o para vos misma. Interior de hojas lisas.</p>
+    <div class="cards dos" data-lista="stock"></div>
+  </section>
+
+  <section id="portadas">
+    <div class="sec-head"><span class="eyebrow">Elegí la que más te guste</span><h2>Portadas</h2><p>Para agendas y cuadernos. Se pueden personalizar con tu nombre.</p></div>
+    <div class="chips" id="chipsPortadas" role="tablist"></div>
+    <p class="ayuda">Tocá una portada para verla grande y pedirla con su código.</p>
+    <div class="grilla" id="grillaPortadas"></div>
+  </section>
+
+  <section id="emprendedores">
+    <div class="sec-head"><span class="eyebrow">Para emprendimientos</span><h2>Etiquetas y stickers</h2></div>
+
+    <h3 class="sub-title">Etiquetas packaging · 9×5 cm</h3>
+    <div class="card">
+      <ul class="precios">
+        <li><span>10 etiquetas</span><b>$2.500</b></li>
+        <li><span>20 etiquetas</span><b>$4.600</b></li>
+      </ul>
+      <p class="det">Papel glossy o mate de 230 g. Los diseños son prediseñados: les agregamos sin cargo tu Instagram <i>o</i> tu número de celular (uno de los dos). No se modifican colores, textos ni elementos.</p>
+      <p class="det">¿Querés un diseño propio? Lo hacemos a pedido, con tarifas desde $6.000.</p>
+    </div>
+    <p class="ayuda" style="margin-top:16px">Tocá un diseño para pedirlo con su código.</p>
+    <div class="grilla" id="grillaEtiquetas"></div>
+
+    <h3 class="sub-title">Stickers redondos · 5 cm</h3>
+    <div class="card">
+      <ul class="precios">
+        <li><span>15 stickers</span><b>$3.000</b></li>
+        <li><span>30 stickers</span><b>$5.500</b></li>
+        <li><span>60 stickers</span><b>$10.000</b></li>
+      </ul>
+      <p class="det">Cada 15 unidades, los stickers deben ser iguales. Los diseños son prediseñados y no se modifican, porque el espacio es reducido.</p>
+      <p class="det">También los hacemos a pedido con tu logo, celular e Instagram (costo aparte). Diseño digital desde $6.000.</p>
+    </div>
+    <div class="grilla" id="grillaStickers" style="margin-top:16px"></div>
+
+    <h3 class="sub-title">Stickers en vinilo</h3>
+    <div class="cards dos" data-lista="vinilo"></div>
+  </section>
+
+  <section id="fiestas">
+    <div class="sec-head"><span class="eyebrow">Productos que realizamos</span><h2>Fiestas</h2><p>Personalizados para cumpleaños, bautismos y comuniones.</p></div>
+    <div class="cards dos" data-lista="fiestas"></div>
+  </section>
+
+  <section id="forma">
+    <div class="sec-head"><span class="eyebrow">Paso a paso</span><h2>Cómo trabajamos</h2></div>
+    <ol class="pasos">
+      <li>Tomamos pedidos con <b>5 días hábiles</b> de anticipación y una <b>seña del 50 %</b> del valor total.</li>
+      <li>Tu presupuesto tiene una <b>validez de 10 días</b>.</li>
+      <li>Se admiten hasta <b>2 modificaciones sin costo</b>.</li>
+      <li>Antes de imprimir, te enviamos el diseño para tu aprobación.</li>
+      <li>Una vez aprobado, se <b>cancela el monto total</b> y coordinamos la fecha de entrega.</li>
+    </ol>
+    <div class="datos">
+      <div class="dato"><strong>Medios de pago</strong>Efectivo y transferencia.</div>
+      <div class="dato"><strong>Retiro</strong>Comodoro Etchegoyen 773, B° Ciudad del Milagro.</div>
+      <div class="dato"><strong>Envíos por Uber</strong>A cargo del cliente. Una vez entregado el pedido al cadete, queda fuera de nuestra responsabilidad.</div>
+      <div class="dato"><strong>Horarios</strong>Lunes a viernes, de 16:00 a 22:00.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo-b" src="img/logo.png" alt="Siete Colores">
+    <p>Papelería creativa · Salta</p>
+    <p style="margin-top:14px"><a class="btn btn-wa" data-wa="Hola Siete Colores! Vi el catálogo y quiero hacer una consulta." href="#">Hacé tu pedido por WhatsApp</a></p>
+    <p class="credito">Catálogo web por <a href="https://grafipediasalta.github.io/">Grafipedia</a></p>
+  </div>
+</footer>
+
+<a class="flotante" data-wa="Hola Siete Colores! Vi el catálogo y quiero hacer una consulta." href="#" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+</a>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-labelledby="visorTitulo">
+  <div class="caja">
+    <button class="cerrar" id="visorCerrar" aria-label="Cerrar">×</button>
+    <img id="visorImg" alt="">
+    <h3 id="visorTitulo"></h3>
+    <p id="visorSub"></p>
+    <a class="btn btn-wa" id="visorWa" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    <div class="nav"><button id="visorAnt">‹ Anterior</button><button id="visorSig">Siguiente ›</button></div>
+  </div>
+</div>
+
+<script>
+/* ======== DATOS: para cambiar precios o productos, editá solo esta parte ======== */
+const WHATSAPP = "5493875374394";
+
+const PRODUCTOS = {
+  agendasBN: [
+    {n:"Agenda diaria con horario", d:"Interior blanco y negro. Un día por página.", p:45000},
+    {n:"Agenda 2 días por página con horario", d:"Interior blanco y negro.", p:36000},
+    {n:"Agenda SAV (H) con horario", d:"Semana a la vista, horizontal. Interior blanco y negro.", p:30000}
+  ],
+  agendasColor: [
+    {n:"Rainbow 2 días por página (V) con horario", d:"Interior a color, vertical.", p:40000},
+    {n:"Rainbow SAV (H) sin horario", d:"Semana a la vista, horizontal. Interior a color.", p:34000}
+  ],
+  agendasPerpetuas: [
+    {n:"Agenda perpetua SAV B/N", d:"Semana a la vista, sin fechas: la empezás cuando quieras. Interior blanco y negro.", p:20000}
+  ],
+  cuadernos: [
+    {n:"Cuaderno personalizado", d:"100 hojas a tu estilo (rayadas, cuadriculadas o lisas), con hojas de datos, calendario, cumpleaños y metas anuales (opcionales). Elegís la portada del catálogo y lo personalizamos con tu nombre.", p:22000},
+    {n:"Cuaderno A4 · 21×30 cm", d:"Ideal para la universidad. 100 hojas: hoja de datos y hojas rayadas, cuadriculadas o lisas. Incluye elástico, sobre y señalador magnético.", p:null},
+    {n:"Cuaderno pediátrico", d:"Un aliado para acompañar el crecimiento de tu peque.", p:25000},
+    {n:"Libreta A6", d:"Ideal para llevar en la mochila o la cartera. Tapa dura, anillada y con elástico. 50 hojas lisas (consultá por otros modelos de hoja).", p:13000},
+    {n:"Planner semanal con imán + fibra borrable", d:"Con imán y fibra borrable: lo escribís, lo borrás y lo volvés a usar.", precios:[["21×29 cm",15000],["15×21 cm",9000]]},
+    {n:"Bobbie Goods", d:"Hermosa idea para desarrollar la creatividad pintando.", p:7000},
+    {n:"Cuadernos corporativos", d:"Consultanos por cantidades y personalización.", p:null}
+  ],
+  stock: [
+    {n:"Mariposas coquette", img:"img/productos/mariposas-coquette.jpg", p:30000, tag:"Stock"},
+    {n:"Honro lo que fui", img:"img/productos/honro.jpg", p:30000, tag:"Stock"},
+    {n:"Hoy elijo quererme", img:"img/productos/hoy-elijo-quererme.jpg", p:30000, tag:"Stock"},
+    {n:"Verte brillar", img:"img/productos/verte-brillar.jpg", p:30000, tag:"Stock"}
+  ],
+  vinilo: [
+    {n:"Stickers en vinilo · plancha A4", d:"Blancos y holográficos. Para decorar o personalizar lo que quieras.", p:4500}
+  ],
+  fiestas: [
+    {n:"Banderines", d:"Personalizados para tu evento.", p:null},
+    {n:"Invitaciones", d:"Personalizadas para tu evento.", p:null},
+    {n:"Cake topper", d:"Personalizado para tu torta.", p:null},
+    {n:"Props de fotos", d:"Personalizados para las fotos de tu evento.", p:null}
+  ]
+};
+
+/* Colecciones de portadas: id = prefijo del código, n = cantidad de diseños */
+const COLECCIONES = [
+  {id:"FLO", name:"Florales", n:40},
+  {id:"AMP", name:"Amor Propio by Monona", n:20},
+  {id:"MAS", name:"Masculinas", n:40},
+  {id:"ARG", name:"Cápsula Argentina", n:40},
+  {id:"LOV", name:"Lovely", n:20},
+  {id:"BOU", name:"Bouquet", n:20},
+  {id:"COQ", name:"Coquette", n:20},
+  {id:"MUL", name:"Multicolor", n:20},
+  {id:"ANI", name:"Animalitos", n:40},
+  {id:"PRI", name:"Princesas", n:20},
+  {id:"NUD", name:"Nude", n:40}
+];
+const ETIQUETAS = 36, STICKERS = 13;
+/* ================================ fin de datos ================================ */
+
+const $ = s => document.querySelector(s);
+const pesos = v => "$" + v.toLocaleString("es-AR");
+const pad = n => String(n).padStart(2,"0");
+const wa = txt => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
+
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+
+/* links: menú interno y WhatsApp (funcionan también dentro de vistas previas con restricciones) */
+function aviso(msg){
+  let t = document.getElementById("aviso");
+  if (!t){ t = document.createElement("div"); t.id = "aviso";
+    t.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:88vw;background:#3F51B5;color:#fff;font:700 .92rem Nunito,sans-serif;padding:12px 18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:99;text-align:center";
+    document.body.appendChild(t); }
+  t.textContent = msg; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 6000);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  const h = a.getAttribute("href") || "";
+  if (h.startsWith("#") && h.length > 1){
+    const d = document.getElementById(h.slice(1));
+    if (d){ e.preventDefault(); d.scrollIntoView({behavior:"smooth", block:"start"}); }
+  } else if (h.startsWith("https://wa.me/")){
+    e.preventDefault();
+    let w = null; try { w = window.open(h, "_blank", "noopener"); } catch(_){}
+    if (!w){ try { window.top.location.href = h; return; } catch(_){}
+      aviso("Escribinos por WhatsApp al +54 9 3875 37-4394"); }
+  }
+});
+
+function tarjeta(it){
+  const el = document.createElement("article");
+  el.className = "card";
+  let precio = it.p ? `<span class="precio">${pesos(it.p)}</span>` : `<span class="precio"><small>Consultá el precio</small></span>`;
+  let lista = it.precios ? `<ul class="precios">${it.precios.map(([t,v])=>`<li><span>${t}</span><b>${pesos(v)}</b></li>`).join("")}</ul>` : "";
+  if (it.precios) precio = "";
+  el.innerHTML = `
+    ${it.img ? `<div class="foto"><img src="${it.img}" alt="${it.n}" loading="lazy" width="510" height="294"></div>` : ""}
+    ${it.tag ? `<span class="tag">${it.tag}</span>` : ""}
+    <h3>${it.n}</h3>
+    ${it.d ? `<p class="det">${it.d}</p>` : ""}
+    ${lista}
+    <div class="pie">${precio}<a class="btn btn-indigo btn-sm" target="_blank" rel="noopener" href="${wa(`Hola Siete Colores! Quiero consultar por: ${it.n}`)}">Consultar</a></div>`;
+  return el;
+}
+document.querySelectorAll("[data-lista]").forEach(box => PRODUCTOS[box.dataset.lista].forEach(it => box.appendChild(tarjeta(it))));
+
+/* ---------- visor ---------- */
+let visorLista = [], visorIdx = 0;
+function abrirVisor(lista, i){ visorLista = lista; visorIdx = i; pintarVisor(); $("#visor").classList.add("on"); document.body.style.overflow = "hidden"; }
+function pintarVisor(){
+  const it = visorLista[visorIdx];
+  $("#visorImg").src = it.img; $("#visorImg").alt = it.titulo;
+  $("#visorTitulo").textContent = it.titulo; $("#visorSub").textContent = it.sub;
+  $("#visorWa").href = wa(it.msg);
+}
+function cerrarVisor(){ $("#visor").classList.remove("on"); document.body.style.overflow = ""; }
+$("#visorCerrar").onclick = cerrarVisor;
+$("#visor").addEventListener("click", e => { if (e.target.id === "visor") cerrarVisor(); });
+$("#visorAnt").onclick = () => { visorIdx = (visorIdx - 1 + visorLista.length) % visorLista.length; pintarVisor(); };
+$("#visorSig").onclick = () => { visorIdx = (visorIdx + 1) % visorLista.length; pintarVisor(); };
+document.addEventListener("keydown", e => {
+  if (!$("#visor").classList.contains("on")) return;
+  if (e.key === "Escape") cerrarVisor();
+  if (e.key === "ArrowLeft") $("#visorAnt").click();
+  if (e.key === "ArrowRight") $("#visorSig").click();
+});
+
+function grilla(box, lista, clase){
+  box.innerHTML = "";
+  lista.forEach((it, i) => {
+    const b = document.createElement("button");
+    b.className = "item " + (clase || "");
+    b.innerHTML = `<img src="${it.img}" alt="${it.titulo}" loading="lazy"><span class="cod">${it.cod}</span>`;
+    b.onclick = () => abrirVisor(lista, i);
+    box.appendChild(b);
+  });
+}
+
+/* portadas */
+const chips = $("#chipsPortadas");
+function verColeccion(c){
+  chips.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.id === c.id));
+  const lista = Array.from({length:c.n}, (_, k) => {
+    const cod = `${c.id}-${pad(k+1)}`;
+    return {img:`img/portadas/${c.id.toLowerCase()}-${pad(k+1)}.jpg`, cod, titulo:`Portada ${cod}`, sub:c.name,
+            msg:`Hola Siete Colores! Me gusta la portada ${cod} (${c.name}). Quiero consultar para una agenda / cuaderno.`};
+  });
+  grilla($("#grillaPortadas"), lista);
+}
+COLECCIONES.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.dataset.id = c.id; b.setAttribute("role","tab");
+  b.innerHTML = `${c.name}<span>${c.n}</span>`;
+  b.onclick = () => verColeccion(c);
+  chips.appendChild(b);
+});
+verColeccion(COLECCIONES[0]);
+
+/* etiquetas y stickers */
+grilla($("#grillaEtiquetas"), Array.from({length:ETIQUETAS}, (_, k) => {
+  const cod = `ET-${pad(k+1)}`;
+  return {img:`img/etiquetas/et-${pad(k+1)}.jpg`, cod, titulo:`Etiqueta ${cod}`, sub:"Etiqueta packaging 9×5 cm",
+          msg:`Hola Siete Colores! Quiero etiquetas packaging con el diseño ${cod}.`};
+}), "et");
+grilla($("#grillaStickers"), Array.from({length:STICKERS}, (_, k) => {
+  const cod = `ST-${pad(k+1)}`, propio = k === STICKERS - 1;
+  return {img:`img/stickers/st-${pad(k+1)}.jpg`, cod, titulo: propio ? "Sticker con tu logo" : `Sticker ${cod}`,
+          sub: propio ? "Diseño a pedido · costo aparte" : "Sticker redondo 5 cm",
+          msg: propio ? "Hola Siete Colores! Quiero stickers redondos con mi logo." : `Hola Siete Colores! Quiero stickers redondos con el diseño ${cod}.`};
+}), "st");
+
+const flot = $(".flotante");
+addEventListener("scroll", () => flot.classList.toggle("ver", scrollY > 500), {passive:true});
+
+/* pestaña activa al hacer scroll */
+const links = [...document.querySelectorAll("nav.tabs a")];
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => {
+    const on = a.getAttribute("href") === "#" + e.target.id;
+    a.classList.toggle("on", on);
+    if (on) a.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+  });
+}), {rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section").forEach(s => obs.observe(s));
+
+/* ---------- apertura interactiva ---------- */
+(function(){
+  const intro = document.getElementById("intro"), stage = document.getElementById("stage");
+  if (!intro) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [], listo = false, abierto = false;
+  document.body.style.overflow = "hidden";
+  const cerrar = () => { if (listo) return; listo = true; timers.forEach(clearTimeout);
+    intro.classList.add("out"); document.body.style.overflow = ""; setTimeout(() => intro.remove(), 950); };
+  const abrir = () => {
+    if (abierto) return; abierto = true; timers.forEach(clearTimeout);
+    if (reduce){ cerrar(); return; }
+    stage.classList.add("open");
+    intro.querySelectorAll(".names li").forEach((li,i) => li.style.transitionDelay = (1 + i*.16) + "s");
+    intro.querySelectorAll(".dots i").forEach((d,i) => timers.push(setTimeout(() => d.classList.add("on"), 500 + i*320)));
+    timers.push(setTimeout(() => stage.classList.add("show-mark"), 2600));
+    timers.push(setTimeout(cerrar, 5200));
+  };
+  document.getElementById("fan").addEventListener("click", abrir);
+  document.getElementById("skip").addEventListener("click", cerrar);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+  timers.push(setTimeout(abrir, 7000));   /* si nadie toca, se abre sola */
+})();
+
+/* flechita para bajar: se oculta apenas se empieza a recorrer */
+(function(){
+  const d = document.getElementById("deslizar"); if (!d) return;
+  const fb = document.getElementById("fadeBaja");
+  const f = () => { const o = window.scrollY > 60; d.classList.toggle("oculto", o); if (fb) fb.classList.toggle("oculto", o); };
+  window.addEventListener("scroll", f, {passive:true}); f();
+})();
+</script>
+</body>
+</html>
