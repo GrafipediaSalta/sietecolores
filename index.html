@@ -407,12 +407,22 @@ function aviso(msg){
     document.body.appendChild(t); }
   t.textContent = msg; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 6000);
 }
+/* desplazamiento a una sección: la página se mueve sola, sin que el menú la interrumpa */
+let navegando = false, finNav = null;
+function irA(d, hash){
+  const navH = (document.querySelector("nav.tabs")?.offsetHeight || 0) + 6;
+  const y = d.getBoundingClientRect().top + window.scrollY - navH;
+  navegando = true; clearTimeout(finNav);
+  marcarTab(hash);
+  window.scrollTo({top: y, behavior: "smooth"});
+  finNav = setTimeout(() => { navegando = false; }, 1200);
+}
 document.addEventListener("click", e => {
   const a = e.target.closest("a"); if (!a) return;
   const h = a.getAttribute("href") || "";
   if (h.startsWith("#") && h.length > 1){
     const d = document.getElementById(h.slice(1));
-    if (d){ e.preventDefault(); d.scrollIntoView({behavior:"smooth", block:"start"}); }
+    if (d){ e.preventDefault(); irA(d, h); }
   } else if (h.startsWith("https://wa.me/")){
     e.preventDefault();
     let w = null; try { w = window.open(h, "_blank", "noopener"); } catch(_){}
@@ -508,12 +518,20 @@ addEventListener("scroll", () => flot.classList.toggle("ver", scrollY > 500), {p
 
 /* pestaña activa al hacer scroll */
 const links = [...document.querySelectorAll("nav.tabs a")];
-const obs = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(a => {
-    const on = a.getAttribute("href") === "#" + e.target.id;
+/* resalta la pestaña y la centra moviendo SOLO la barra del menú (no la página) */
+function marcarTab(hash){
+  const nav = document.querySelector("nav.tabs .wrap");
+  links.forEach(a => {
+    const on = a.getAttribute("href") === hash;
     a.classList.toggle("on", on);
-    if (on) a.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+    if (on && nav){
+      const left = (a.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft) - (nav.clientWidth - a.offsetWidth) / 2;
+      nav.scrollTo({left: Math.max(0, left), behavior: "auto"});
+    }
   });
+}
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !navegando) marcarTab("#" + e.target.id);
 }), {rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("main section").forEach(s => obs.observe(s));
 
