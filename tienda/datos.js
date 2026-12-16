@@ -27,10 +27,10 @@ const PRODUCTOS = [
     contiene: ["Datos personales", "Metas del año", "Calendario", "Carátulas mensuales con lunas, fechas importantes, prioridades y objetivos", "Planner mensual", "Ingresos y egresos", "Dos días por página con horarios de 8 a 20 hs", "Mini calendario mensual", "Espacio para lo que no podés dejar pasar y destacados del finde", "Hojas con renglones para notas"] },
   { id: "bn-sav-v", cat: "agendas", linea: "Blanco y negro", n: "Semana a la vista vertical", sub: "Con horarios de 8 a 20 hs", hojas: 112, p: 30000, fotos: 6,
     d: "Toda la semana de un vistazo, en columnas, con horarios y mini calendario mensual.", contiene: CONTIENE_BN_SAV_V },
-  { id: "bn-sav-h", cat: "agendas", linea: "Blanco y negro", n: "Semana a la vista horizontal", sub: "Con horarios", hojas: 90, p: 30000, fotos: 4,
+  { id: "bn-sav-h", cat: "agendas", linea: "Blanco y negro", n: "Semana a la vista horizontal", sub: "Con horarios", hojas: 90, p: 30000, fotos: 5,
     d: "La semana en renglones horizontales, con horarios. Incluye página de feriados 2027.",
     contiene: ["Hoja de datos", "Calendario 2027 – 2028", "Organizador anual", "Hoja de contraseñas", "Planilla de gastos", "Feriados 2027", "Portadas mes a mes + planner mensual", "Semana a la vista horizontal con horarios", "Hojas para notas"] },
-  { id: "bn-semanal", cat: "agendas", linea: "Blanco y negro", n: "Agenda Semanal", sub: "Con notas, tareas y “no olvidar”", hojas: 104, p: 25000, fotos: 4,
+  { id: "bn-semanal", cat: "agendas", linea: "Blanco y negro", n: "Agenda Semanal", sub: "Con notas, tareas y “no olvidar”", hojas: 104, p: 25000, fotos: 5,
     d: "Semanal con mini calendario, notas, tareas y “no olvidar”. Cierra con hojas bullet journal.",
     contiene: ["Datos personales", "Calendario 2027 y 2028", "Fechas importantes", "Horarios", "Carátulas mensuales con objetivos, plan de acción y lunas", "Planner mensual", "Agenda semanal con mini calendario, notas, tareas y no olvidar", "Ingresos y egresos", "Hojas bullet journal para notas"] },
 
