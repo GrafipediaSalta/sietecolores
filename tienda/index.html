@@ -7,7 +7,7 @@
 <meta name="description" content="Agendas 2027, cuadernos personalizados, etiquetas, stickers y más. Elegí, armá tu pedido y mandalo por WhatsApp.">
 <meta property="og:title" content="Tienda Siete Colores · Papelería creativa">
 <meta property="og:description" content="Agendas 2027, cuadernos personalizados, etiquetas y stickers. Armá tu pedido y mandalo por WhatsApp.">
-<meta property="og:image" content="https://grafipediasalta.github.io/sietecolores/vista-previa.jpg">
+<meta property="og:image" content="https://grafipediasalta.github.io/sietecolores/tienda/vista-previa.jpg">
 <meta name="theme-color" content="#3F51B5">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,7 +265,7 @@ footer img{height:56px;margin:0 auto 8px}
     </div>
     <div class="hero-collage">
       <img src="img/p/banner-color-1.jpg" alt="Agendas 2027 color" fetchpriority="high">
-      <img src="../img/productos/honro.jpg" alt="Cuaderno Honro lo que fui">
+      <img src="img/productos/honro.jpg" alt="Cuaderno Honro lo que fui">
       <img src="img/p/bn-diaria-1.jpg" alt="Agenda diaria">
     </div>
   </div>
@@ -291,7 +291,7 @@ footer img{height:56px;margin:0 auto 8px}
   <footer>
     <img src="img/logo.png" alt="Siete Colores" width="65" height="56">
     <p>Siete Colores · Papelería creativa · Salta</p>
-    <p style="margin-top:6px"><a href="../">Volver a la tarjeta</a> · <a id="waFooter" href="#">WhatsApp</a></p>
+    <p style="margin-top:6px"><a id="waFooter" href="#">WhatsApp</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Comodoro%20Etchegoyen%20773%2C%20Ciudad%20del%20Milagro%2C%20Salta%2C%20Argentina" target="_blank" rel="noopener">Cómo llegar</a></p>
   </footer>
 </div>
 
@@ -330,7 +330,7 @@ function fotos(p){
   if (p.fotos) return Array.from({length: p.fotos}, (_, i) => `img/p/${p.id}-${i+1}.jpg`);
   const l = [];
   if (p.img) l.push(p.img);
-  if (p.galeria) for (let i = 1; i <= Math.min(p.galeria.n, 8); i++) l.push(`${p.galeria.carpeta}${pad(i)}.jpg`);
+  if (p.galeria) for (let i = 1; i <= p.galeria.n; i++) l.push(`${p.galeria.carpeta}${pad(i)}.jpg`);
   return l;
 }
 const miniatura = p => p.fotos ? `img/p/${p.id}-t.jpg` : (fotos(p)[0] || null);
@@ -392,7 +392,7 @@ $("#buscar").addEventListener("input", e => { texto = e.target.value; if (texto 
 
 /* ---------- portadas ---------- */
 let portCol = COLECCIONES[0].id, selCol = COLECCIONES[0].id;
-const portSrc = (col, i) => `../img/portadas/${col}-${pad(i)}.jpg`;
+const portSrc = (col, i) => `img/portadas/${col}-${pad(i)}.jpg`;
 const portCod = (col, i) => `${col.toUpperCase()}-${pad(i)}`;
 function gridPortadas(col, onclickFn, seleccion){
   const c = COLECCIONES.find(x => x.id === col);
@@ -440,7 +440,7 @@ function abrirFicha(id, push = true){
         ${p.opcionesTexto ? `<div class="bloque"><h4>Diagramación</h4><div class="opts">${p.opcionesTexto.map((o, i) => `<button class="opt ${i ? "" : "on"}" onclick="elegirOpT(${i})">${o}</button>`).join("")}</div></div>` : ""}
         ${lleva ? `<div class="bloque"><h4>🎨 Portada</h4><button class="elegir-port" onclick="abrirSelector()"><span class="mini" id="miniPort">＋</span><span><b id="txtPort">Elegí tu portada</b><span>Más de 300 diseños. Si no elegís, te ayudamos por WhatsApp.</span></span></button>
           <div style="margin-top:12px"><input class="campo" id="nombrePers" placeholder="Nombre para personalizar (opcional)" maxlength="40" oninput="sel.nombre=this.value"></div></div>` : ""}
-        ${p.galeria ? `<div class="bloque"><h4>Diseño</h4><input class="campo" id="disenoCod" placeholder="Código del diseño (ej: ${p.galeria.cod} 05)" oninput="sel.diseno=this.value"><p class="nota" style="margin-top:8px">Mirá todos los diseños en las fotos de arriba${p.galeria.n > 8 ? ` o en <a href="../#emprendedores" target="_blank">la galería completa (${p.galeria.n})</a>` : ""}.</p></div>` : ""}
+        ${p.galeria ? `<div class="bloque"><h4>Diseño</h4><input class="campo" id="disenoCod" placeholder="Código del diseño (ej: ${p.galeria.cod} 05)" oninput="sel.diseno=this.value"><p class="nota" style="margin-top:8px">Mirá los ${p.galeria.n} diseños en las fotos de arriba.</p></div>` : ""}
         ${p.contiene ? `<div class="bloque"><h4>📋 ¿Qué contiene?</h4><ul class="contiene">${p.contiene.map((x, i) => `<li style="--k:${["#FF6F91","#F2994A","#F2C94C","#2BB3A3","#56CCF2","#3F51B5","#BB6BD9"][i % 7]}">${x}</li>`).join("")}</ul></div>` : ""}
         <div class="bloque" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h4 style="margin:0">Cantidad</h4><div class="cant"><button onclick="cambiarCant(-1)" aria-label="Menos">−</button><b id="cantF">1</b><button onclick="cambiarCant(1)" aria-label="Más">+</button></div></div>
         <p class="nota">Pedidos con 5 días hábiles de anticipación y seña del 50%. Antes de imprimir te mandamos el diseño para aprobar.</p>
