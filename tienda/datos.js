@@ -49,7 +49,7 @@ const PRODUCTOS = [
     contiene: ["Portada para datos", "Calendario 2027 y 2028", "Planificador anual", "Contactos importantes", "Contraseñas", "Tracker de hábitos", "Gastos mensuales", "Portadas mensuales", "Planner mensual a dos hojas", "Semana a la vista horizontal (sin horarios)", "Hojas para notas (2 diseños)"] },
 
   /* ---------------- PERPETUAS ---------------- */
-  { id: "perpetua", qc: true, cat: "agendas", linea: "Perpetuas", n: "Agenda Perpetua", sub: "Sin fechas · la empezás cuando quieras", hojas: 70, p: 20000, fotos: 6,
+  { id: "perpetua", qc: true, cat: "agendas", linea: "Perpetuas", n: "Agenda Perpetua", sub: "Sin fechas · la empezás cuando quieras", hojas: 70, p: 20000, fotos: 13,
     opcionesTexto: ["Semana a la vista vertical", "Semana a la vista horizontal"],
     d: "No tiene fechas impresas: arrancala el día que quieras y no se “vence”. Semana a la vista vertical u horizontal.",
     contiene: ["Hoja de datos", "Organizador anual", "Hoja de contraseñas", "Semana a la vista", "Agenda telefónica", "Hojas para notas"] },
