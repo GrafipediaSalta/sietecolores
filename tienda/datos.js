@@ -10,7 +10,8 @@ const WHATSAPP = "5493875374394";
 const CATEGORIAS = [
   { id: "agendas",       n: "Agendas 2027",     emoji: "📅", color: "#3F51B5" },
   { id: "cuadernos",     n: "Cuadernos",        emoji: "📓", color: "#FF6F91" },
-  { id: "stock",         n: "En stock",         emoji: "🎁", color: "#F2994A" },
+  /* "En stock" oculta por pedido de Gabi (19/12, sin stock). Para volver: descomentar esta línea y pasar PRODUCTOS_STOCK_OCULTOS a PRODUCTOS. */
+  // { id: "stock",         n: "En stock",         emoji: "🎁", color: "#F2994A" },
   { id: "emprendedores", n: "Emprendedores",    emoji: "🏷️", color: "#2BB3A3" },
   { id: "fiestas",       n: "Fiestas",          emoji: "🎉", color: "#BB6BD9" }
 ];
@@ -61,39 +62,35 @@ const PRODUCTOS = [
   { id: "cuaderno-a4", qc: true, cat: "cuadernos", n: "Cuaderno A4", sub: "21×30 cm · ideal para la facu", opciones: [["Tapa flexible", 20000], ["Tapa rígida", 25000]], img: "img/productos/verte-brillar.jpg", portada: true,
     d: "Cuaderno grande, ideal para la universidad. Elegís la portada que más te guste y lo personalizamos con tu nombre.",
     contiene: ["100 hojas rayadas, cuadriculadas o lisas", "Hoja de datos", "Portada a elección, personalizable con tu nombre", "Elástico, sobre y señalador magnético"] },
-  { id: "libreta-a6", cat: "cuadernos", n: "Libreta A6", sub: "Tapa dura · anillada", p: 13000, ilus: "✏️",
+  { id: "personajes", cat: "cuadernos", n: "Cuadernos de personajes", sub: "90 hojas · tapa holográfica", p: 25000, fotos: 9, tag: "Con tu nombre",
+    opcionesTexto: ["Hojas rayadas", "Hojas cuadriculadas", "Hojas lisas"],
+    d: "Tapas holográficas con tus personajes favoritos: Minnie y Fígaro, Stitch, Snoopy y Garfield. El nombre en la tapa está incluido en el precio.",
+    contiene: ["90 hojas rayadas, cuadriculadas o lisas", "Tapa holográfica del personaje que elijas", "Tu nombre en la tapa (incluido)", "Hoja de datos personales"] },
+  { id: "libreta-a6", cat: "cuadernos", n: "Libreta A6", sub: "Tapa dura · anillada", p: 13000, fotos: 1,
     d: "Ideal para llevar en la mochila o la cartera. Tapa dura, anillada y con elástico. 50 hojas lisas (consultá por otros modelos de hoja)." },
-  { id: "pediatrico", cat: "cuadernos", n: "Cuaderno pediátrico", sub: "Para acompañar a tu peque", p: 25000, fotos: 11,
+  { id: "pediatrico", cat: "cuadernos", n: "Cuaderno pediátrico", sub: "Para acompañar a tu peque", p: 25000, fotos: 13,
     d: "Un aliado para registrar controles, vacunas y el crecimiento de tu peque.",
     contiene: ["Portada “Hola! Yo soy…”", "Mi nombre, mi primer foto y el significado de mi nombre", "Mis aventuras: primer baño, primeros pasitos y primeras palabras", "Mi historia: datos del nacimiento", "Mis enfermedades: diagnóstico, síntomas y medicación", "Mis médicos: fichas de contacto", "Control de crecimiento y desarrollo del bebé mes a mes", "Hojas de control y de ingreso a la guardia"] },
-  { id: "planner-iman", cat: "cuadernos", n: "Planner semanal con imán", sub: "Con fibra borrable", opciones: [["21×29 cm", 15000], ["15×21 cm", 9000]], ilus: "🧲",
+  { id: "planner-iman", cat: "cuadernos", n: "Planner semanal con imán", sub: "Con fibra borrable", opciones: [["21×29 cm", 15000], ["15×21 cm", 9000]], fotos: 1,
     d: "Para la heladera: lo escribís, lo borrás y lo volvés a usar. Incluye fibra borrable." },
-  { id: "bobbie", cat: "cuadernos", n: "Bobbie Goods", sub: "Para pintar", p: 7000, ilus: "🖍️",
-    d: "Hermosa idea para desarrollar la creatividad pintando." },
-  { id: "corporativos", cat: "cuadernos", n: "Cuadernos corporativos", sub: "Con tu marca", p: null, ilus: "💼",
-    d: "Cuadernos personalizados para empresas y eventos. Consultanos por cantidades y diseño." },
-
-  /* ---------------- STOCK ---------------- */
-  { id: "st-mariposas", cat: "stock", n: "Mariposas coquette", sub: "Listo para llevar · hojas lisas", p: 30000, img: "img/productos/mariposas-coquette.jpg", tag: "En stock",
-    d: "Ideal para regalar, ¡o para vos misma! Interior de hojas lisas." },
-  { id: "st-honro", cat: "stock", n: "Honro lo que fui", sub: "Listo para llevar · hojas lisas", p: 30000, img: "img/productos/honro.jpg", tag: "En stock",
-    d: "Ideal para regalar, ¡o para vos misma! Interior de hojas lisas." },
-  { id: "st-hoy", cat: "stock", n: "Hoy elijo quererme", sub: "Listo para llevar · hojas lisas", p: 30000, img: "img/productos/hoy-elijo-quererme.jpg", tag: "En stock",
-    d: "Ideal para regalar, ¡o para vos misma! Interior de hojas lisas." },
-  { id: "st-brillar", cat: "stock", n: "Verte brillar", sub: "Listo para llevar · hojas lisas", p: 30000, img: "img/productos/verte-brillar.jpg", tag: "En stock",
-    d: "Ideal para regalar, ¡o para vos misma! Interior de hojas lisas." },
+  { id: "bobbie", cat: "cuadernos", n: "Bobbie Goods", sub: "Libros para pintar", p: 7000, fotos: 3,
+    d: "Hermosa idea para desarrollar la creatividad pintando. Se vende solo el libro: los marcadores de la foto no están incluidos." },
+  { id: "corporativos", cat: "cuadernos", n: "Cuadernos corporativos", sub: "Con el logo de tu empresa", p: null, precioTxt: "Consultá el precio", fotos: 2,
+    d: "Cuadernos anillados para empresas y eventos, con o sin elástico. Llevan el logo de tu empresa en la tapa y también en las hojas. Consultanos por cantidades y diseño." },
 
   /* ---------------- EMPRENDEDORES ---------------- */
   { id: "etiquetas", qc: true, cat: "emprendedores", n: "Etiquetas packaging", sub: "9×5 cm · glossy o mate 230 g", opciones: [["10 etiquetas", 2500], ["20 etiquetas", 4600]], galeria: { carpeta: "img/etiquetas/et-", n: 36, cod: "Etiqueta" },
     d: "Diseños prediseñados a los que les agregamos sin cargo tu Instagram o tu celular (uno de los dos). No se modifican colores, textos ni elementos. ¿Querés un diseño propio? Lo hacemos a pedido, desde $6.000." },
   { id: "stickers", qc: true, cat: "emprendedores", n: "Stickers redondos", sub: "5 cm · de a 15 iguales", opciones: [["15 stickers", 3000], ["30 stickers", 5500], ["60 stickers", 10000]], galeria: { carpeta: "img/stickers/st-", n: 13, cod: "Sticker" },
     d: "Diseños prediseñados, sin modificaciones (el espacio es chiquito). También los hacemos a pedido con tu logo, celular e Instagram (consultá el costo)." },
-  { id: "vinilo", cat: "emprendedores", n: "Stickers en vinilo", sub: "Plancha A4 · blancos u holográficos", p: 4500, ilus: "✨",
+  { id: "vinilo", cat: "emprendedores", n: "Stickers en vinilo", sub: "Plancha A4 · blancos u holográficos", p: 4500, fotos: 4,
     d: "Para decorar o personalizar lo que quieras." },
   { id: "diseno", cat: "emprendedores", n: "Diseño a pedido", sub: "Etiquetas, stickers o lo que necesites", p: 6000, desde: true, ilus: "🎨",
     d: "Si necesitás un diseño digital propio antes de imprimir, lo hacemos a pedido. Tarifas desde $6.000." },
 
   /* ---------------- FIESTAS ---------------- */
+  { id: "comunion", cat: "fiestas", n: "Primera Comunión", sub: "Tarjeta y denario", p: null, precioTxt: "Consultá por combos", fotos: 2, d: "Tarjeta personalizada y denario para la Primera Comunión. Consultá por combos." },
+  { id: "cumple-mickey", cat: "fiestas", n: "Cumple temático", sub: "Banderín, tarjetitas y bolsitas", p: null, precioTxt: "Consultá por combos", fotos: 4, d: "Kit personalizado para el cumple: banderín, tarjetitas y bolsitas con el personaje y el nombre. En la foto, Mickey piloto. Consultá por combos." },
   { id: "banderines", cat: "fiestas", n: "Banderines", sub: "Cumples, bautismos y comuniones", p: null, ilus: "🎈", d: "Personalizados para tu evento." },
   { id: "invitaciones", cat: "fiestas", n: "Invitaciones", sub: "Personalizadas", p: null, ilus: "💌", d: "Personalizadas para tu evento." },
   { id: "cake-topper", cat: "fiestas", n: "Cake topper", sub: "Para tu torta", p: null, ilus: "🎂", d: "Personalizado para tu torta." },
@@ -115,4 +112,16 @@ const FORMA_DE_TRABAJO = [
   ["📍", "Retiro en Comodoro Etchegoyen 773, B° Ciudad del Milagro."],
   ["🛵", "Envíos por Uber a cargo del cliente."],
   ["⏳", "Los presupuestos tienen una validez de 10 días."]
+];
+
+/* Productos en stock ocultos (19/12). */
+const PRODUCTOS_STOCK_OCULTOS = [
+  { id: "st-mariposas", cat: "stock", n: "Mariposas coquette", sub: "Listo para llevar · hojas lisas", p: 30000, img: "img/productos/mariposas-coquette.jpg", tag: "En stock",
+    d: "Ideal para regalar, ¡o para vos misma! Interior de hojas lisas." },
+  { id: "st-honro", cat: "stock", n: "Honro lo que fui", sub: "Listo para llevar · hojas lisas", p: 30000, img: "img/productos/honro.jpg", tag: "En stock",
+    d: "Ideal para regalar, ¡o para vos misma! Interior de hojas lisas." },
+  { id: "st-hoy", cat: "stock", n: "Hoy elijo quererme", sub: "Listo para llevar · hojas lisas", p: 30000, img: "img/productos/hoy-elijo-quererme.jpg", tag: "En stock",
+    d: "Ideal para regalar, ¡o para vos misma! Interior de hojas lisas." },
+  { id: "st-brillar", cat: "stock", n: "Verte brillar", sub: "Listo para llevar · hojas lisas", p: 30000, img: "img/productos/verte-brillar.jpg", tag: "En stock",
+    d: "Ideal para regalar, ¡o para vos misma! Interior de hojas lisas." }
 ];
